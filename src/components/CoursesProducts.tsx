@@ -6,25 +6,56 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const courses = [
   {
+    title: "奇門遁甲速成班",
+    description: "短時間掌握奇門遁甲核心概念與基本排盤，適合想快速入門人士",
+    price: "$5,888",
+    duration: "2.5小時",
+    tag: "",
+  },
+  {
     title: "一對一基礎教學",
     description: "從零開始學習奇門遁甲，掌握基礎排盤與判斷技巧",
     price: "$5,000",
-    duration: "6堂課",
+    duration: "6堂課・每堂1小時",
     tag: "",
   },
   {
     title: "一對一進階教學",
     description: "深入學習高階技法，實戰案例分析與擇時策略",
     price: "$8,000",
-    duration: "6堂課",
+    duration: "6堂課・每堂1小時",
     tag: "",
   },
   {
     title: "基礎 + 進階同報優惠",
-    description: "一次報讀基礎與進階課程，享套裝優惠價，慳 $2,112",
-    price: "$10,888",
-    duration: "12堂課",
+    description: "一次報讀基礎與進階課程，享套裝優惠價",
+    price: "$12,888",
+    duration: "12堂課・每堂1小時",
     tag: "至抵套裝",
+  },
+  {
+    title: "電話號碼速成班",
+    description: "學識分析電話號碼吉凶，自己都識批號碼",
+    price: "$6,888",
+    duration: "2小時",
+    tag: "",
+  },
+];
+
+const services = [
+  {
+    title: "批電話號碼",
+    description: "分析你嘅電話號碼對運勢嘅影響，並建議合適號碼",
+    price: "$2,888",
+    duration: "每個號碼",
+    tag: "",
+  },
+  {
+    title: "家居風水",
+    description: "上門睇家居風水並提供佈局建議。500尺以上每多100尺加 $1,000",
+    price: "$5,888",
+    duration: "500尺",
+    tag: "",
   },
 ];
 
@@ -48,6 +79,75 @@ const products = [
     tag: "新品",
   },
 ];
+
+type Row = { title: string; description: string; price: string; duration: string; tag: string };
+
+function ListRow({ course, idx }: { course: Row; idx: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: idx * 0.08 }}
+      className={`group relative rounded-xl p-3.5 sm:p-5 transition-all duration-300 ${course.tag ? 'ring-1 ring-[rgba(201,168,76,0.3)]' : ''}`}
+      style={{
+        background: course.tag ? "rgba(201,168,76,0.04)" : "rgba(14,14,20,0.5)",
+        border: course.tag ? "1px solid rgba(201,168,76,0.2)" : "1px solid rgba(255,255,255,0.04)",
+      }}
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h4
+            className="text-sm font-semibold sm:text-base"
+            style={{ fontFamily: "'Noto Serif TC', serif", color: "#F5F5F7" }}
+          >
+            {course.title}
+          </h4>
+          <span
+            className="text-[10px] px-2 py-0.5 rounded-md"
+            style={{ background: "rgba(201,168,76,0.08)", color: "#B8A472" }}
+          >
+            {course.duration}
+          </span>
+          {course.tag && (
+            <span
+              className="text-[10px] font-bold px-2.5 py-0.5 rounded-md"
+              style={{
+                background: "linear-gradient(135deg, #8B7332, #C9A84C, #E8D48B)",
+                color: "#08080C",
+              }}
+            >
+              {course.tag}
+          </span>
+          )}
+        </div>
+        <p className="mt-1 text-xs sm:text-sm text-[#6B6B76]">
+          {course.description}
+        </p>
+      </div>
+      <div className="shrink-0 sm:text-right">
+        <span
+          className="text-base font-bold sm:text-lg"
+          style={{
+            background: "linear-gradient(135deg, #F6D365, #C9A84C)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          {course.price}
+        </span>
+      </div>
+      </div>
+
+      {/* Hover border */}
+      <div
+        className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
+        style={{ border: "1px solid rgba(201,168,76,0.12)" }}
+      />
+    </motion.div>
+  );
+}
 
 export default function CoursesProducts() {
   return (
@@ -95,69 +195,7 @@ export default function CoursesProducts() {
           </h3>
           <div className="space-y-3">
             {courses.map((course, idx) => (
-              <motion.div
-                key={course.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`group relative rounded-xl p-3.5 sm:p-5 transition-all duration-300 ${course.tag ? 'ring-1 ring-[rgba(201,168,76,0.3)]' : ''}`}
-                style={{
-                  background: course.tag ? "rgba(201,168,76,0.04)" : "rgba(14,14,20,0.5)",
-                  border: course.tag ? "1px solid rgba(201,168,76,0.2)" : "1px solid rgba(255,255,255,0.04)",
-                }}
-              >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <h4
-                      className="text-sm font-semibold sm:text-base"
-                      style={{ fontFamily: "'Noto Serif TC', serif", color: "#F5F5F7" }}
-                    >
-                      {course.title}
-                    </h4>
-                    <span
-                      className="text-[10px] px-2 py-0.5 rounded-md"
-                      style={{ background: "rgba(201,168,76,0.08)", color: "#B8A472" }}
-                    >
-                      {course.duration}
-                    </span>
-                    {course.tag && (
-                      <span
-                        className="text-[10px] font-bold px-2.5 py-0.5 rounded-md"
-                        style={{
-                          background: "linear-gradient(135deg, #8B7332, #C9A84C, #E8D48B)",
-                          color: "#08080C",
-                        }}
-                      >
-                        {course.tag}
-                    </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs sm:text-sm text-[#6B6B76]">
-                    {course.description}
-                  </p>
-                </div>
-                <div className="shrink-0 sm:text-right">
-                  <span
-                    className="text-base font-bold sm:text-lg"
-                    style={{
-                      background: "linear-gradient(135deg, #F6D365, #C9A84C)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    {course.price}
-                  </span>
-                </div>
-                </div>
-
-                {/* Hover border */}
-                <div
-                  className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
-                  style={{ border: "1px solid rgba(201,168,76,0.12)" }}
-                />
-              </motion.div>
+              <ListRow key={course.title} course={course} idx={idx} />
             ))}
           </div>
 
@@ -178,6 +216,21 @@ export default function CoursesProducts() {
               <ArrowRight className="h-3 w-3" />
             </a>
           </motion.div>
+        </div>
+
+        {/* Services */}
+        <div className="mb-12">
+          <h3
+            className="text-sm font-medium tracking-wider uppercase mb-5"
+            style={{ color: "#8B8B96" }}
+          >
+            其他服務
+          </h3>
+          <div className="space-y-3">
+            {services.map((service, idx) => (
+              <ListRow key={service.title} course={service} idx={idx} />
+            ))}
+          </div>
         </div>
 
         {/* Divider */}
