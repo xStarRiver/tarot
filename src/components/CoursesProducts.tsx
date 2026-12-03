@@ -34,6 +34,13 @@ const courses = [
     tag: "至抵套裝",
   },
   {
+    title: "奇門遁甲影片課程",
+    description: "基礎加進階一套錄影課程，隨時隨地按自己進度學習同重溫",
+    price: "$8,000",
+    duration: "12堂影片・每堂1小時",
+    tag: "",
+  },
+  {
     title: "電話號碼速成班",
     description: "學識分析電話號碼吉凶，自己都識批號碼",
     price: "$6,888",
@@ -48,6 +55,13 @@ const services = [
     description: "分析你嘅電話號碼對運勢嘅影響，並建議合適號碼",
     price: "$2,888",
     duration: "每個號碼",
+    tag: "",
+  },
+  {
+    title: "姓名擇名",
+    description: "為你度身擇名，提供三個首選中文名及英文名",
+    price: "$19,888",
+    duration: "三個中英文名",
     tag: "",
   },
   {
