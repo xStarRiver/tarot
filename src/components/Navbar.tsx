@@ -105,7 +105,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp 4647 6921"
-            className="relative flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-all duration-300 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:scale-105 sm:h-auto sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
+            className="relative flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-all duration-300 after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] hover:scale-105 sm:h-auto sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
             style={{
               background: "rgba(37, 211, 102, 0.1)",
               border: "1px solid rgba(37, 211, 102, 0.25)",
@@ -158,7 +158,7 @@ export default function Navbar() {
             href="https://t.me/ami28283728"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] hover:scale-110 sm:hidden"
+            className="relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-[7px] after:content-[''] hover:scale-110 sm:hidden"
             style={{
               background: "rgba(0, 136, 204, 0.12)",
               border: "1px solid rgba(0, 136, 204, 0.2)",
@@ -172,7 +172,7 @@ export default function Navbar() {
             href="https://instagram.com/Thai_4646"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] hover:scale-110 sm:hidden"
+            className="relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-[7px] after:content-[''] hover:scale-110 sm:hidden"
             style={{
               background: "rgba(225, 48, 108, 0.12)",
               border: "1px solid rgba(225, 48, 108, 0.2)",

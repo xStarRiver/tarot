@@ -105,16 +105,18 @@ function renderInlineMarkdown(html: string): string {
  * - every table goes in a sideways scroller (.table-scroll in globals.css), so
  *   4–6 column tables stay readable on phones;
  * - the plain-text "WhatsApp 4647 6921" call to action in newer posts becomes
- *   the same wa.me link as everywhere else (skipped where it is already the
- *   text of a link), so the ref tag and GTM's WhatsApp trigger apply.
+ *   the same wa.me link as everywhere else, so the ref tag and GTM's WhatsApp
+ *   trigger apply. Whole links and tags are matched first and kept as they are,
+ *   so the phrase is never linked inside an existing link or an attribute.
  */
 function prepareContent(html: string): string {
   return html
-    .replace(/<table>/g, '<div class="table-scroll"><table>')
-    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<table\b[^>]*>/g, '<div class="table-scroll">$&')
+    .replace(/<\/table\s*>/g, "$&</div>")
     .replace(
-      /WhatsApp 4647 6921(?![^<]*<\/a>)/g,
-      '<a href="https://wa.me/85246476921" target="_blank" rel="noopener noreferrer">WhatsApp 4647 6921</a>'
+      /(<a\b[\s\S]*?<\/a>|<[^>]*>)|WhatsApp 4647 6921/g,
+      (_m: string, skip?: string) =>
+        skip ?? '<a href="https://wa.me/85246476921" target="_blank" rel="noopener noreferrer">WhatsApp 4647 6921</a>'
     );
 }
 

@@ -1,21 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { TelegramIcon, InstagramIcon } from "./BrandIcons";
+import { PricingLink } from "./PricingLink";
 
 // Phones: a slim booking bar that slides up once the hero's own buttons have
 // scrolled away, so the price and the booking action are always one tap away
 // without covering content the way a stack of floating buttons does.
 function MobileBookingBar() {
   const [visible, setVisible] = useState(false);
-  // "/" and "/love" each have their own #pricing section: stay on the page
-  // (a hash-only href also keeps ?gclid=… in the URL). Elsewhere go home.
-  const pathname = usePathname();
-  const pricingHref = pathname === "/" || pathname === "/love" ? "#pricing" : "/#pricing";
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
@@ -44,11 +39,11 @@ function MobileBookingBar() {
             }}
           >
             <div className="flex items-center gap-2.5 px-4 py-2.5">
-              <Link href={pricingHref} className="mr-auto leading-tight">
+              <PricingLink className="mr-auto leading-tight">
                 <span className="block text-xs text-[#8A8A96]">線上諮詢 · 1 小時</span>
                 <span className="text-lg font-bold text-gradient-gold">$1,388</span>
                 <span className="ml-0.5 text-[11px] text-[#8A8A96]">起</span>
-              </Link>
+              </PricingLink>
               <a
                 href="https://t.me/ami28283728"
                 target="_blank"

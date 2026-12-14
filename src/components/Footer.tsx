@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { TelegramIcon, InstagramIcon, YoutubeIcon } from "./BrandIcons";
+import { PricingLink } from "./PricingLink";
 
 const socialLinks = [
   {
@@ -32,10 +31,6 @@ const socialLinks = [
 const services = ["愛情占卜", "財運佈局", "生意決策", "擇日擇時", "風水佈局"];
 
 export default function Footer() {
-  // "/" and "/love" have their own #pricing section; the blog pages don't.
-  const pathname = usePathname();
-  const pricingHref = pathname === "/" || pathname === "/love" ? "#pricing" : "/#pricing";
-
   return (
     <footer
       className="relative overflow-hidden"
@@ -122,12 +117,9 @@ export default function Footer() {
             <ul className="mt-2">
               {services.map((item) => (
                 <li key={item}>
-                  <Link
-                    href={pricingHref}
-                    className="block py-3 text-sm text-[#8B8B96] transition-colors hover:text-[#C9A84C]"
-                  >
+                  <PricingLink className="block py-3 text-sm text-[#8B8B96] transition-colors hover:text-[#C9A84C]">
                     {item}
-                  </Link>
+                  </PricingLink>
                 </li>
               ))}
             </ul>

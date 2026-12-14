@@ -165,19 +165,12 @@ export default function PricingSection({ tone = "default" }: { tone?: "default" 
                 ))}
               </ul>
 
-              {/* CTA — inline style (love) beats the unlayered .btn-* background */}
+              {/* CTA — .btn-love (globals.css) recolours it for /love, hover included */}
               <a
                 href="https://wa.me/85246476921"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={tier.highlight ? "btn-primary w-full" : "btn-secondary w-full"}
-                style={
-                  love
-                    ? tier.highlight
-                      ? { background: "linear-gradient(135deg, #C9A84C, #F3E3BC, #C9A84C)", color: "#1A1020" }
-                      : { background: "transparent", borderColor: "rgba(232,212,168,0.24)", color: "#E8D4A8" }
-                    : undefined
-                }
+                className={`${tier.highlight ? "btn-primary" : "btn-secondary"} w-full${love ? " btn-love" : ""}`}
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 {tier.cta}

@@ -59,9 +59,10 @@ export default function TestimonialsSection() {
     resumeTimerRef.current = setTimeout(() => setIsPaused(false), 2500);
   };
 
+  // preventScroll: the strip may have moved on while the screenshot was open
   const closeZoom = () => {
     setZoomed(null);
-    openerRef.current?.focus();
+    openerRef.current?.focus({ preventScroll: true });
   };
 
   // Zoomed screenshot: lock the page behind it, move focus to the close
@@ -75,7 +76,7 @@ export default function TestimonialsSection() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setZoomed(null);
-        openerRef.current?.focus();
+        openerRef.current?.focus({ preventScroll: true });
       } else if (e.key === "Tab") {
         e.preventDefault();
         closeRef.current?.focus();
@@ -242,8 +243,13 @@ export default function TestimonialsSection() {
                     border: "1px solid rgba(255,255,255,0.06)",
                     background: "rgba(19,19,32,0.5)",
                   }}
+                  // A clone must not take focus (it is aria-hidden): skip the
+                  // focus-on-click, and hand focus back to its real twin later.
+                  onMouseDown={isClone ? (e) => e.preventDefault() : undefined}
                   onClick={(e) => {
-                    openerRef.current = e.currentTarget;
+                    openerRef.current = isClone
+                      ? ((scrollRef.current?.children[idx - testimonialImages.length] as HTMLButtonElement | undefined) ?? null)
+                      : e.currentTarget;
                     setZoomed(image);
                   }}
                 >
