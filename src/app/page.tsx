@@ -8,14 +8,16 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden" style={{ backgroundColor: "#08080C" }}>
+    <>
       <Navbar />
-      <HeroSection />
-      <TestimonialsSection />
-      <PricingSection />
-      <TrackRecord />
-      <CoursesProducts />
+      <main className="min-h-screen overflow-hidden" style={{ backgroundColor: "#08080C" }}>
+        <HeroSection />
+        <TestimonialsSection />
+        <PricingSection />
+        <TrackRecord />
+        <CoursesProducts />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

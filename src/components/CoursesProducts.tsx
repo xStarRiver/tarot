@@ -119,14 +119,14 @@ function ListRow({ course, idx }: { course: Row; idx: number }) {
             {course.title}
           </h4>
           <span
-            className="text-[10px] px-2 py-0.5 rounded-md"
+            className="text-[11px] px-2 py-0.5 rounded-md sm:text-xs"
             style={{ background: "rgba(201,168,76,0.08)", color: "#B8A472" }}
           >
             {course.duration}
           </span>
           {course.tag && (
             <span
-              className="text-[10px] font-bold px-2.5 py-0.5 rounded-md"
+              className="text-[11px] font-bold px-2.5 py-0.5 rounded-md sm:text-xs"
               style={{
                 background: "linear-gradient(135deg, #8B7332, #C9A84C, #E8D48B)",
                 color: "#08080C",
@@ -136,7 +136,7 @@ function ListRow({ course, idx }: { course: Row; idx: number }) {
           </span>
           )}
         </div>
-        <p className="mt-1 text-xs sm:text-sm text-[#6B6B76]">
+        <p className="mt-1 text-xs sm:text-sm text-pretty text-[#8B8B96]">
           {course.description}
         </p>
       </div>
@@ -180,7 +180,7 @@ export default function CoursesProducts() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-14 text-center"
         >
           <p
             className="text-xs font-medium uppercase tracking-[0.2em] mb-3"
@@ -189,13 +189,13 @@ export default function CoursesProducts() {
             進階服務
           </p>
           <h2
-            className="text-2xl font-bold sm:text-3xl md:text-4xl"
+            className="text-3xl font-bold sm:text-4xl lg:text-5xl"
             style={{ fontFamily: "'Noto Serif TC', serif", color: "#F5F5F7" }}
           >
             課程與法物
           </h2>
-          <p className="mt-3 text-sm text-[#8B8B96] max-w-md">
-            自我提升，持續受益。所有法物經奇門擇時開光加持。
+          <p className="mx-auto mt-3 max-w-md text-sm text-[#8B8B96]">
+            自我提升，持續受益。<span className="inline-block">所有法物經奇門擇時開光加持。</span>
           </p>
         </motion.div>
 
@@ -217,13 +217,13 @@ export default function CoursesProducts() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="mt-4"
+            className="mt-1"
           >
             <a
               href="https://wa.me/85246476921"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors hover:opacity-80"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium transition-colors hover:opacity-80"
               style={{ color: "#C9A84C" }}
             >
               查詢課程詳情
@@ -277,7 +277,7 @@ export default function CoursesProducts() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <span
-                    className="text-[10px] font-medium px-2.5 py-1 rounded-md"
+                    className="text-[11px] font-medium px-2.5 py-1 rounded-md sm:text-xs"
                     style={{ background: "rgba(42,157,92,0.08)", color: "#4ADE80" }}
                   >
                     {product.tag}
@@ -299,7 +299,7 @@ export default function CoursesProducts() {
                 >
                   {product.title}
                 </h4>
-                <p className="text-xs sm:text-sm leading-relaxed text-[#8B8B96]">
+                <p className="text-xs sm:text-sm leading-relaxed text-pretty text-[#8B8B96]">
                   {product.description}
                 </p>
 
@@ -316,13 +316,13 @@ export default function CoursesProducts() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="mt-4"
+            className="mt-1"
           >
             <a
               href="https://wa.me/85246476921"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors hover:opacity-80"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium transition-colors hover:opacity-80"
               style={{ color: "#C9A84C" }}
             >
               查詢法物詳情
@@ -353,13 +353,13 @@ export default function CoursesProducts() {
               想了解更多？
             </p>
             <p className="text-sm text-[#8B8B96] mb-5">
-              歡迎 WhatsApp 查詢，為你安排最合適的服務
+              歡迎 WhatsApp 查詢，<span className="inline-block">為你安排最合適的服務</span>
             </p>
             <a
               href="https://wa.me/85246476921"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-[0.97]"
               style={{
                 background: "linear-gradient(135deg, #C9A84C, #E8C84C, #C9A84C)",
                 color: "#1A1A2E",

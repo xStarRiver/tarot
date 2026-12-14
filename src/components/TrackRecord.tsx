@@ -60,7 +60,7 @@ export default function TrackRecord() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-14 text-center"
         >
           <p
             className="text-xs font-medium uppercase tracking-[0.2em] mb-3"
@@ -69,12 +69,12 @@ export default function TrackRecord() {
             實戰案例
           </p>
           <h2
-            className="text-2xl font-bold sm:text-3xl md:text-4xl"
+            className="text-3xl font-bold sm:text-4xl lg:text-5xl"
             style={{ fontFamily: "'Noto Serif TC', serif", color: "#F5F5F7" }}
           >
             奇門戰績
           </h2>
-          <p className="mt-3 text-sm text-[#8B8B96] max-w-md">
+          <p className="mx-auto mt-3 max-w-md text-sm text-[#8B8B96]">
             以下為部分客戶個案分享，個人資料已隱去。
           </p>
         </motion.div>
@@ -123,10 +123,10 @@ export default function TrackRecord() {
                   >
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#8B8B96] mb-3">
+                  <p className="mb-3 text-sm leading-relaxed text-pretty text-[#8B8B96]">
                     {item.description}
                   </p>
-                  <p className="text-xs italic text-[#B8A472]">
+                  <p className="text-xs text-[#B8A472]">
                     「{item.highlight}」
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function TrackRecord() {
           ))}
         </div>
 
-        <p className="mt-6 text-xs leading-relaxed text-[#6B6B76]">
+        <p className="mt-6 text-xs leading-relaxed text-[#8B8B96]">
           ＊個案只反映個別客戶的情況及經驗，每人情況不同，結果因人而異，並不代表或保證任何特定結果。
         </p>
 
@@ -157,7 +157,7 @@ export default function TrackRecord() {
             href="https://wa.me/85246476921"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-[0.97]"
             style={{
               background: "linear-gradient(135deg, #C9A84C, #E8C84C, #C9A84C)",
               color: "#1A1A2E",

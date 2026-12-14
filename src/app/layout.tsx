@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import FloatingCTA from "@/components/FloatingCTA";
+import MotionProvider from "@/components/MotionProvider";
+import { FontPreconnect } from "./font-preconnect";
 
 export const metadata: Metadata = {
   title: "奇門遁甲占卜・風水佈局｜無需八字・一對一私密諮詢 - Tarot INFT",
@@ -32,7 +34,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-Hant">
+    // zh-HK: Cantonese copy, so screen readers use a Cantonese voice and Apple
+    // devices pick PingFang HK. data-scroll-behavior: Next 16 keeps route changes
+    // instant while in-page #links still scroll smoothly.
+    <html lang="zh-HK" data-scroll-behavior="smooth">
       <head>
         {/* Google Tag Manager */}
         <Script id="gtm" strategy="beforeInteractive">
@@ -45,6 +50,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager */}
       </head>
       <body className="antialiased">
+        <FontPreconnect />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -80,8 +86,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }),
           }}
         />
-        {children}
-        <FloatingCTA />
+        <MotionProvider>
+          {children}
+          <FloatingCTA />
+        </MotionProvider>
       </body>
     </html>
   );

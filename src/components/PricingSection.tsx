@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Star, Sparkles, ArrowRight } from "lucide-react";
+import { Check, Sparkles, ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const tiers = [
   {
@@ -15,7 +16,7 @@ const tiers = [
       "文字 / 語音 / 圖片支援",
       "即時問題分析與解答",
       "個人化建議報告",
-      "7天內免費跟進一次",
+      "7 天內免費跟進一次",
     ],
     cta: "立即預約",
   },
@@ -31,21 +32,26 @@ const tiers = [
       "個人化風水佈局建議",
       "獨家送贈泰國開運佛牌",
       "深度命格分析",
-      "30天內免費跟進兩次",
+      "30 天內免費跟進兩次",
       "專屬 VIP 售後群組",
     ],
     cta: "立即預約面談",
   },
 ];
 
-export default function PricingSection() {
+// tone="love": the /love landing page's blush + champagne palette (eyebrow,
+// white serif heading, hairline cards, champagne checks and buttons) instead
+// of the homepage's gold-on-navy. Prices, features and copy are identical.
+export default function PricingSection({ tone = "default" }: { tone?: "default" | "love" }) {
+  const love = tone === "love";
+
   return (
-    <section id="pricing" className="relative overflow-hidden py-24 md:py-32">
+    <section id="pricing" className={`relative overflow-hidden ${love ? "py-20" : "py-24 md:py-32"}`}>
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
-          style={{ background: "rgba(201,168,76,0.04)" }}
+          style={{ background: love ? "rgba(233,184,196,0.05)" : "rgba(201,168,76,0.04)" }}
         />
       </div>
 
@@ -56,17 +62,23 @@ export default function PricingSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-16 text-center"
+          className={`${love ? "mb-14" : "mb-16"} text-center`}
         >
-          <div className="badge badge-gold mx-auto mb-4">服務方案</div>
+          {love ? (
+            <p aria-hidden="true" lang="en" className="mb-4 text-[11px] font-medium uppercase tracking-[0.35em] text-[#E9B8C4]">
+              Pricing
+            </p>
+          ) : (
+            <div className="badge badge-gold mx-auto mb-4">服務方案</div>
+          )}
           <h2
-            className="text-3xl font-bold sm:text-4xl md:text-5xl text-gradient-gold"
+            className={love ? "text-3xl font-semibold text-[#F4EEF2] sm:text-4xl" : "text-3xl font-bold sm:text-4xl lg:text-5xl text-gradient-gold"}
             style={{ fontFamily: "'Noto Serif TC', serif" }}
           >
             選擇適合您的方案
           </h2>
-          <p className="mt-4 text-base text-[#6B6B76]">
-            所有服務皆為一對一私密諮詢，內容絕對保密
+          <p className={`mt-4 text-base ${love ? "text-[#A79BA4]" : "text-[#8B8B96]"}`}>
+            所有服務皆為一對一私密諮詢，<span className="inline-block">內容絕對保密</span>
           </p>
         </motion.div>
 
@@ -79,7 +91,17 @@ export default function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
-              className={`relative flex flex-col p-5 sm:p-7 md:p-8 ${tier.highlight ? "card-glass-gold" : "card-glass"}`}
+              className={`relative flex flex-col p-5 sm:p-7 md:p-8 ${
+                love
+                  ? `rounded-3xl border border-[rgba(232,212,168,0.16)] ${
+                      tier.highlight
+                        ? "bg-[linear-gradient(160deg,rgba(233,184,196,0.08),rgba(255,255,255,0.02))]"
+                        : "bg-white/[0.02]"
+                    }`
+                  : tier.highlight
+                    ? "card-glass-gold"
+                    : "card-glass"
+              }`}
             >
               {/* Badge */}
               {tier.badge && (
@@ -105,7 +127,7 @@ export default function PricingSection() {
                 >
                   {tier.name}
                 </h3>
-                <p className="mt-1 text-sm text-[#6B6B76]">{tier.description}</p>
+                <p className={`mt-1 text-sm ${love ? "text-[#A79BA4]" : "text-[#8B8B96]"}`}>{tier.description}</p>
               </div>
 
               {/* Price */}
@@ -113,7 +135,7 @@ export default function PricingSection() {
                 <span className={`text-3xl font-bold sm:text-4xl ${tier.highlight ? "text-gradient-gold" : "text-[#F5F5F7]"}`}>
                   {tier.price}
                 </span>
-                <span className="text-sm text-[#6B6B76]">/ {tier.unit}</span>
+                <span className={`text-sm ${love ? "text-[#A79BA4]" : "text-[#8B8B96]"}`}>／{tier.unit}</span>
               </div>
 
               {/* Divider */}
@@ -126,27 +148,38 @@ export default function PricingSection() {
                     <div
                       className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md"
                       style={{
-                        background: tier.highlight ? "rgba(201,168,76,0.1)" : "rgba(42,157,92,0.1)",
+                        background: love
+                          ? "rgba(232,212,168,0.1)"
+                          : tier.highlight
+                            ? "rgba(201,168,76,0.1)"
+                            : "rgba(42,157,92,0.1)",
                       }}
                     >
                       <Check
                         className="h-3 w-3"
-                        style={{ color: tier.highlight ? "#C9A84C" : "#2A9D5C" }}
+                        style={{ color: love ? "#E8D4A8" : tier.highlight ? "#C9A84C" : "#2A9D5C" }}
                       />
                     </div>
-                    <span className="text-sm text-[#A1A1AA]">{feature}</span>
+                    <span className={`text-sm ${love ? "text-[#CFC4CC]" : "text-[#A1A1AA]"}`}>{feature}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* CTA */}
+              {/* CTA — inline style (love) beats the unlayered .btn-* background */}
               <a
                 href="https://wa.me/85246476921"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={tier.highlight ? "btn-primary w-full" : "btn-secondary w-full"}
+                style={
+                  love
+                    ? tier.highlight
+                      ? { background: "linear-gradient(135deg, #C9A84C, #F3E3BC, #C9A84C)", color: "#1A1020" }
+                      : { background: "transparent", borderColor: "rgba(232,212,168,0.24)", color: "#E8D4A8" }
+                    : undefined
+                }
               >
-                {tier.highlight && <Star className="h-4 w-4" />}
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 {tier.cta}
                 <ArrowRight className="h-4 w-4" />
               </a>
